@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-ink-950 text-slate-200 font-body;
+    background-image:
+      radial-gradient(1200px 600px at 80% -10%, rgba(14, 165, 233, 0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(16, 185, 129, 0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-600 rounded-full border-2 border-solid border-transparent bg-clip-padding;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-600;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-slate-800/70 bg-ink-850/80 shadow-card backdrop-blur-sm;
+  }
+  .panel-hover {
+    @apply transition-all duration-300 hover:border-slate-700 hover:bg-ink-800/90 hover:-translate-y-0.5;
+  }
+  .input-dark {
+    @apply w-full rounded-xl border border-slate-700/80 bg-ink-900/80 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-all duration-200 focus:border-accent-400 focus:ring-2 focus:ring-accent-500/20;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-accent-400 to-accent-600 px-4 py-2.5 text-sm font-semibold text-ink-950 shadow-glow transition-all duration-200 hover:brightness-110 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-ink-800/60 px-4 py-2.5 text-sm font-medium text-slate-300 transition-all duration-200 hover:border-slate-600 hover:text-slate-100 hover:bg-ink-700/70 active:scale-[0.98];
+  }
+}
